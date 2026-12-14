@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Activity,
   ArrowDownToLine,
@@ -27,6 +27,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { contractExamples, type ContractExample } from "@/lib/contract-examples";
+import { CodeMotion, FlowMotion, KeyMotion, NetworkMotion } from "@/components/tech-motion";
 
 type DocBlock =
   | { kind: "text"; title?: string; body: string }
@@ -846,32 +847,13 @@ await deployReceiver({ sourceChainId_ : sourceChainId });`}</pre>
 
 const groupOf = (id: string) => groups.find((group) => group.ids.includes(id))?.title ?? "Docs";
 
-const ILLUSTRATIONS: Record<string, { clip: string; eyebrow: string; title: string; body: string }> = {
-  model: { clip: "dev-bridge", eyebrow: "How a route moves value", title: "Lock on the source. Prove it. Credit on Arithmos.", body: "Every Shield and Unshield crosses the same path: a source vault event, a 2-of-3 attestor proof, and an Arithmos contract that checks it before minting or releasing." },
-  shield: { clip: "dev-bridge", eyebrow: "Shield", title: "One finalized lock, one credit.", body: "The receiver only mints after it sees two distinct attestor signatures over the exact source event." },
-  unshield: { clip: "dev-bridge", eyebrow: "Unshield", title: "Burn on Arithmos, release at the source.", body: "The return path mirrors Shield: a finalized request, a fresh quorum proof, and a one-time release." },
-  "ledger-auth": { clip: "dev-keys", eyebrow: "Post-quantum authorization", title: "Two post-quantum signatures guard every withdrawal.", body: "ML-DSA-87 and SLH-DSA sign the same contract-computed action. Neither one can stand in for the other." },
-  security: { clip: "dev-keys", eyebrow: "Security", title: "Invariants first, then features.", body: "Route identity, replay state, and backing stay aligned at every boundary." },
-  deploy: { clip: "dev-code", eyebrow: "Deploy and test", title: "Ship the route, then try to break it.", body: "Deploy both sides, start three attestors and a relayer, and run the full lifecycle on a low-value test." },
-  attestors: { clip: "dev-code", eyebrow: "Operators", title: "Three signers, two to agree.", body: "Each attestor runs on its own keys and RPCs and signs only finalized events." },
+const ILLUSTRATIONS: Record<string, { art: ReactNode; eyebrow: string; title: string; body: string }> = {
+  model: { art: <FlowMotion />, eyebrow: "How a route moves value", title: "Lock on the source. Prove it. Credit on Arithmos.", body: "Every Shield and Unshield crosses the same path: a source vault event, a 2-of-3 attestor proof, and an Arithmos contract that checks it before minting or releasing." },
+  shield: { art: <FlowMotion />, eyebrow: "Shield", title: "One finalized lock, one credit.", body: "The receiver only mints after it sees two distinct attestor signatures over the exact source event." },
+  "ledger-auth": { art: <KeyMotion />, eyebrow: "Post-quantum authorization", title: "Two post-quantum signatures guard every withdrawal.", body: "ML-DSA-87 and SLH-DSA sign the same contract-computed action. Neither one can stand in for the other." },
+  attestors: { art: <NetworkMotion label="Attestors exchanging signatures" />, eyebrow: "Operators", title: "Three signers, two to agree.", body: "Each attestor runs on its own keys and RPCs and signs only finalized events." },
+  deploy: { art: <CodeMotion />, eyebrow: "Deploy and test", title: "Ship the route, then try to break it.", body: "Deploy both sides, start three attestors and a relayer, and run the full lifecycle on a low-value test." },
 };
-
-function LoopClip({ clip, label }: { clip: string; label: string }) {
-  const base = import.meta.env.BASE_URL;
-  return (
-    <video
-      className="loop-clip"
-      src={`${base}media/${clip}.mp4?v=1`}
-      poster={`${base}media/${clip}-poster.jpg?v=1`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label={label}
-    />
-  );
-}
 
 function SectionView({ section }: { section: DocSection }) {
   const art = ILLUSTRATIONS[section.id];
@@ -894,12 +876,14 @@ function SectionView({ section }: { section: DocSection }) {
               <span><KeyRound size={14} /> <strong>ML-DSA-87 + SLH-DSA</strong></span>
             </div>
           </div>
-          <div className="hero-art"><LoopClip clip="dev-code" label="A developer writing and deploying route code" /></div>
+          <div className="hero-art">
+            <img src={`${import.meta.env.BASE_URL}media/character-code-dark.webp?v=1`} alt="The Arithmos character writing and deploying route code" width={720} height={440} className="hero-character" />
+          </div>
         </div>
       )}
       {art && (
         <div className="illustration-card" data-testid={`illustration-${section.id}`}>
-          <div className="illustration-media"><LoopClip clip={art.clip} label={art.title} /></div>
+          <div className="illustration-media">{art.art}</div>
           <div className="illustration-copy">
             <span className="eyebrow">{art.eyebrow}</span>
             <h2>{art.title}</h2>

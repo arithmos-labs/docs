@@ -124,11 +124,11 @@ a { color: inherit; }
 .hero-meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-meta span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.14); color: var(--slate-muted); font-size: 11px; }
 .hero-meta strong { color: #f7f4ec; font: 500 11px var(--mono); }
-.hero-art { border: 1px solid rgba(255,255,255,.12); background: #f4f1e8; padding: 6px; }
-.loop-clip { display: block; width: 100%; height: auto; aspect-ratio: 720 / 440; background: #f4f1e8; object-fit: cover; }
+.hero-art { min-width: 0; }
+.hero-character { display: block; width: 100%; height: auto; }
 
 .illustration-card { margin-top: 18px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border: 1px solid var(--line); background: var(--panel); }
-.illustration-media { border-right: 1px solid var(--line); background: #f4f1e8; }
+.illustration-media { padding: 18px 22px; border-right: 1px solid var(--line); color: var(--ink); }
 .illustration-copy { padding: 26px 28px; align-self: center; }
 .illustration-copy h2 { margin: 10px 0 10px; color: var(--ink-strong); font-family: var(--heading); font-size: 24px; font-weight: 700; letter-spacing: -.8px; line-height: 1.15; }
 .illustration-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
