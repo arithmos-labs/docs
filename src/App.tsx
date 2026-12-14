@@ -6,7 +6,6 @@ import {
   ArrowUpFromLine,
   BookOpen,
   Check,
-  ChevronRight,
   CircleHelp,
   Clipboard,
   Code2,
@@ -845,7 +844,6 @@ await deployReceiver({ sourceChainId_ : sourceChainId });`}</pre>
   );
 }
 
-const groupOf = (id: string) => groups.find((group) => group.ids.includes(id))?.title ?? "Docs";
 
 const ILLUSTRATIONS: Record<string, { art: ReactNode; eyebrow: string; title: string; body: string }> = {
   model: { art: <FlowMotion />, eyebrow: "How a route moves value", title: "Lock on the source. Prove it. Credit on Arithmos.", body: "Every Shield and Unshield crosses the same path: a source vault event, a 2-of-3 attestor proof, and an Arithmos contract that checks it before minting or releasing." },
@@ -860,14 +858,12 @@ function SectionView({ section }: { section: DocSection }) {
   return (
     <div className="section-view">
       <div className="section-heading">
-        <div className="breadcrumb"><span>Developer docs</span><ChevronRight size={12} /><span>{groupOf(section.id)}</span></div>
         <h1>{section.label}</h1>
         <p>{section.subtitle}</p>
       </div>
       {section.id === "start" && (
         <div className="hero-panel" data-testid="hero-start">
           <div className="hero-copy">
-            <span className="eyebrow eyebrow-light">Arithmos developer portal</span>
             <h2>Build a route<br />that you operate.</h2>
             <p>Deploy an escrow on your source EVM network, configure the matching receiver on Arithmos, and run your own attestors and relayer through Shield and Unshield.</p>
             <div className="hero-meta">
@@ -885,7 +881,6 @@ function SectionView({ section }: { section: DocSection }) {
         <div className="illustration-card" data-testid={`illustration-${section.id}`}>
           <div className="illustration-media">{art.art}</div>
           <div className="illustration-copy">
-            <span className="eyebrow">{art.eyebrow}</span>
             <h2>{art.title}</h2>
             <p>{art.body}</p>
           </div>
@@ -994,6 +989,8 @@ function App() {
           <strong>Arithmos Developers</strong>
         </a>
         <div className="topbar-actions">
+          <a className="button-primary" href="https://markets.arithmos.fun" data-testid="link-markets">Open Markets <ArrowRight size={14} /></a>
+          <a className="button-chip" href="https://explorer.arithmos.fun" target="_blank" rel="noreferrer" data-testid="link-explorer-top"><span className="live-dot" /> Mainnet</a>
           <button
             className="icon-button"
             type="button"
@@ -1002,10 +999,8 @@ function App() {
             aria-pressed={theme === "dark"}
             data-testid="button-toggle-theme"
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
-          <a className="button-primary" href="https://markets.arithmos.fun" data-testid="link-markets">Open Markets <ArrowRight size={14} /></a>
-          <a className="button-chip" href="https://explorer.arithmos.fun" target="_blank" rel="noreferrer" data-testid="link-explorer-top"><span className="live-dot" /> Mainnet</a>
         </div>
       </header>
       <div className="docs-layout">
