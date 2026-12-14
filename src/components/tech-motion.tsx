@@ -81,18 +81,18 @@ export function NetworkMotion({ className, label = 'Validators passing blocks ar
 
 /** Source chain → 2 of 3 quorum → Arithmos, with a token travelling the path. */
 export function FlowMotion({ className, label = 'A token moving from its source chain through a 2 of 3 quorum to Arithmos' }: Props) {
-  const path = 'M90 200 C170 200 190 110 280 110 C370 110 390 200 470 200';
+  const path = 'M142 200 C200 200 200 110 280 110 C360 110 360 200 420 200';
   return (
     <Frame className={className} label={label}>
       <path d={path} stroke="currentColor" strokeOpacity=".25" strokeWidth="2" />
       <path d={path} stroke={GREEN} strokeWidth="2" strokeDasharray="5 9">
         <animate attributeName="stroke-dashoffset" from="0" to="-140" dur="3s" repeatCount="indefinite" />
       </path>
-      {[[40, 'SOURCE', 'vault'], [420, 'ARITHMOS', 'ledger']].map(([x, t, s]) => (
+      {[[30, 'SOURCE', 'vault'], [420, 'ARITHMOS', 'ledger']].map(([x, t, s]) => (
         <g key={String(t)}>
-          <rect x={Number(x)} y="160" width="100" height="80" fill="currentColor" fillOpacity=".05" stroke="currentColor" strokeOpacity=".5" />
-          <text x={Number(x) + 50} y="196" textAnchor="middle" fill="currentColor" style={{ ...mono, fontSize: 11, letterSpacing: 1.2 }}>{t}</text>
-          <text x={Number(x) + 50} y="216" textAnchor="middle" fill="currentColor" fillOpacity=".55" style={{ ...mono, fontSize: 10 }}>{s}</text>
+          <rect x={Number(x)} y="160" width="112" height="80" fill="currentColor" fillOpacity=".05" stroke="currentColor" strokeOpacity=".5" />
+          <text x={Number(x) + 56} y="196" textAnchor="middle" fill="currentColor" style={{ ...mono, fontSize: 10, letterSpacing: 0.8 }}>{t}</text>
+          <text x={Number(x) + 56} y="216" textAnchor="middle" fill="currentColor" fillOpacity=".55" style={{ ...mono, fontSize: 10 }}>{s}</text>
         </g>
       ))}
       {[0, 1, 2].map((i) => (
