@@ -1,8 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Activity,
   ArrowDownToLine,
-  ArrowLeftRight,
   ArrowRight,
   ArrowUpFromLine,
   BookOpen,
@@ -28,6 +27,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { contractExamples, type ContractExample } from "@/lib/contract-examples";
+import { CodeMotion, FlowMotion, KeyMotion, NetworkMotion } from "@/components/tech-motion";
 
 type DocBlock =
   | { kind: "text"; title?: string; body: string }
@@ -845,35 +845,49 @@ await deployReceiver({ sourceChainId_ : sourceChainId });`}</pre>
   );
 }
 
+const groupOf = (id: string) => groups.find((group) => group.ids.includes(id))?.title ?? "Docs";
+
+const ILLUSTRATIONS: Record<string, { art: ReactNode; eyebrow: string; title: string; body: string }> = {
+  model: { art: <FlowMotion />, eyebrow: "How a route moves value", title: "Lock on the source. Prove it. Credit on Arithmos.", body: "Every Shield and Unshield crosses the same path: a source vault event, a 2-of-3 attestor proof, and an Arithmos contract that checks it before minting or releasing." },
+  shield: { art: <FlowMotion />, eyebrow: "Shield", title: "One finalized lock, one credit.", body: "The receiver only mints after it sees two distinct attestor signatures over the exact source event." },
+  "ledger-auth": { art: <KeyMotion />, eyebrow: "Post-quantum authorization", title: "Two post-quantum signatures guard every withdrawal.", body: "ML-DSA-87 and SLH-DSA sign the same contract-computed action. Neither one can stand in for the other." },
+  attestors: { art: <NetworkMotion label="Attestors exchanging signatures" />, eyebrow: "Operators", title: "Three signers, two to agree.", body: "Each attestor runs on its own keys and RPCs and signs only finalized events." },
+  deploy: { art: <CodeMotion />, eyebrow: "Deploy and test", title: "Ship the route, then try to break it.", body: "Deploy both sides, start three attestors and a relayer, and run the full lifecycle on a low-value test." },
+};
+
 function SectionView({ section }: { section: DocSection }) {
+  const art = ILLUSTRATIONS[section.id];
   return (
     <div className="section-view">
       <div className="section-heading">
-        <span className="section-icon"><section.icon size={18} /></span>
-        <div>
-          <div className="breadcrumb"><span>Developer Docs</span><ChevronRight size={13} /><span>{section.label}</span></div>
-          <h1>{section.subtitle}</h1>
-          <p>Practical implementation guidance for an EVM source route with Arithmos as the destination.</p>
-        </div>
+        <div className="breadcrumb"><span>Developer docs</span><ChevronRight size={12} /><span>{groupOf(section.id)}</span></div>
+        <h1>{section.label}</h1>
+        <p>{section.subtitle}</p>
       </div>
       {section.id === "start" && (
         <div className="hero-panel" data-testid="hero-start">
           <div className="hero-copy">
-            <span className="hero-chip"><span className="live-dot" /> EVM → Arithmos</span>
-            <h2>Build a bridge route<br />that you operate.</h2>
-            <p>Deploy an escrow on your source EVM network. Configure the matching receiver on Arithmos. Run your own attestors and relayer through Shield and Unshield.</p>
+            <span className="eyebrow eyebrow-light">Arithmos developer portal</span>
+            <h2>Build a route<br />that you operate.</h2>
+            <p>Deploy an escrow on your source EVM network, configure the matching receiver on Arithmos, and run your own attestors and relayer through Shield and Unshield.</p>
             <div className="hero-meta">
-              <span><Globe2 size={14} /> Arithmos Chain ID <strong>7777002</strong></span>
-              <span><KeyRound size={14} /> Attestor quorum <strong>2 of 3</strong></span>
+              <span><Globe2 size={14} /> Chain ID <strong>7777002</strong></span>
+              <span><ShieldCheck size={14} /> Quorum <strong>2 of 3</strong></span>
+              <span><KeyRound size={14} /> <strong>ML-DSA-87 + SLH-DSA</strong></span>
             </div>
           </div>
-          <div className="hero-route-graphic" aria-hidden="true">
-            <div className="route-node route-source"><span className="route-node-mark route-node-mark-ethereum"><EthereumMark /></span><div><b>EVM source</b><small>Escrow vault</small></div></div>
-            <div className="route-connector"><span className="route-line" /><span className="route-pulse" /><ArrowRight size={18} /></div>
-            <div className="route-node route-attestor"><span className="route-node-mark"><ShieldCheck size={19} /></span><div><b>2 / 3 proof</b><small>Independent signers</small></div></div>
-            <div className="route-connector"><span className="route-line" /><span className="route-pulse pulse-late" /><ArrowRight size={18} /></div>
-            <div className="route-node route-destination"><span className="route-node-mark"><Layers3 size={19} /></span><div><b>Arithmos</b><small>Ledger mirror</small></div></div>
-            <div className="route-return"><ArrowLeftRight size={13} /> Shield locks · Unshield releases</div>
+          <div className="hero-art">
+            <img src={`${import.meta.env.BASE_URL}media/character-code-dark.webp?v=1`} alt="The Arithmos character writing and deploying route code" width={720} height={440} className="hero-character" />
+          </div>
+        </div>
+      )}
+      {art && (
+        <div className="illustration-card" data-testid={`illustration-${section.id}`}>
+          <div className="illustration-media">{art.art}</div>
+          <div className="illustration-copy">
+            <span className="eyebrow">{art.eyebrow}</span>
+            <h2>{art.title}</h2>
+            <p>{art.body}</p>
           </div>
         </div>
       )}
@@ -885,23 +899,10 @@ function SectionView({ section }: { section: DocSection }) {
         ))}
       </div>
       <div className="section-footer">
-        <span><Clipboard size={14} /> Arithmos Developer Guide</span>
-        <span>Section: {section.label}</span>
+        <span><Clipboard size={13} /> Arithmos developer guide</span>
+        <span>{section.label}</span>
       </div>
     </div>
-  );
-}
-
-function EthereumMark() {
-  return (
-    <svg className="ethereum-mark" viewBox="0 0 256 417" role="img" aria-label="Ethereum">
-      <path className="eth-face eth-top-left" d="M128 0 0 213 128 288z" />
-      <path className="eth-face eth-top-right" d="m128 0 128 213-128 75z" />
-      <path className="eth-face eth-mid-left" d="M0 213 128 288v43z" />
-      <path className="eth-face eth-mid-right" d="m256 213-128 75v43z" />
-      <path className="eth-face eth-bottom-left" d="m0 243 128 174V307z" />
-      <path className="eth-face eth-bottom-right" d="m256 243-128 174V307z" />
-    </svg>
   );
 }
 
@@ -912,7 +913,7 @@ function App() {
   );
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {
-      return window.localStorage.getItem("arithmos-developer-docs-theme") === "light" ? "light" : "dark";
+      return window.localStorage.getItem("arithmos-developer-docs-theme") === "dark" ? "dark" : "light";
     } catch {
       return "dark";
     }
@@ -989,31 +990,29 @@ function App() {
           <Menu size={20} />
         </button>
         <a className="brand-lockup" href="https://arithmos.fun" aria-label="Arithmos home">
-          <img src={`${import.meta.env.BASE_URL}arithmos-logo.png`} alt="Arithmos" />
-          <div><strong>Arithmos</strong><span>Developer Portal</span></div>
+          <img src={`${import.meta.env.BASE_URL}arithmos-logo.png`} alt="" />
+          <strong>Arithmos Developers</strong>
         </a>
-        <div className="topbar-center">
-          <span className="topbar-label">Documentation</span>
-          <span className="topbar-separator">/</span>
-          <span className="topbar-current">{activeSection.label}</span>
+        <div className="topbar-actions">
+          <button
+            className="icon-button"
+            type="button"
+            onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "dark"}
+            data-testid="button-toggle-theme"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+          <a className="button-primary" href="https://markets.arithmos.fun" data-testid="link-markets">Open Markets <ArrowRight size={14} /></a>
+          <a className="button-chip" href="https://explorer.arithmos.fun" target="_blank" rel="noreferrer" data-testid="link-explorer-top"><span className="live-dot" /> Mainnet</a>
         </div>
-        <button
-          className="theme-toggle"
-          type="button"
-          onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          aria-pressed={theme === "dark"}
-          data-testid="button-toggle-theme"
-        >
-          {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-          <span>{theme === "dark" ? "Light" : "Dark"}</span>
-        </button>
       </header>
       <div className="docs-layout">
         {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
         <aside className={`sidebar ${mobileNavOpen ? "sidebar-open" : ""}`} data-testid="sidebar-navigation">
           <div className="sidebar-topline">
-            <div className="sidebar-heading"><BookOpen size={15} /><span>Documentation</span></div>
+            <div className="sidebar-heading">Documentation</div>
             <button className="mobile-close-button" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation" data-testid="button-close-navigation"><X size={18} /></button>
           </div>
           <label className="search-box">
@@ -1034,7 +1033,6 @@ function App() {
               <div className="nav-group" key={group.title}>
                 <div className="nav-group-title">{group.title}</div>
                 {group.items.map((item) => {
-                  const Icon = item.icon;
                   return (
                     <button
                       className={`nav-item ${activeId === item.id ? "nav-item-active" : ""}`}
@@ -1043,9 +1041,7 @@ function App() {
                       data-testid={`nav-${item.id}`}
                       aria-current={activeId === item.id ? "page" : undefined}
                     >
-                      <Icon size={16} strokeWidth={1.8} />
                       <span>{item.label}</span>
-                      {activeId === item.id && <ChevronRight size={14} className="nav-chevron" />}
                     </button>
                   );
                 })}
