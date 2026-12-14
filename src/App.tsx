@@ -873,7 +873,8 @@ function SectionView({ section }: { section: DocSection }) {
             </div>
           </div>
           <div className="hero-art">
-            <img src={`${import.meta.env.BASE_URL}media/character-code-dark.webp?v=1`} alt="The Arithmos character writing and deploying route code" width={720} height={440} className="hero-character" />
+            <img src={`${import.meta.env.BASE_URL}media/character-code-light.webp?v=1`} alt="The Arithmos character writing and deploying route code" width={720} height={440} className="hero-character hero-character-light" />
+            <img src={`${import.meta.env.BASE_URL}media/character-code-dark.webp?v=1`} alt="" aria-hidden="true" width={720} height={440} className="hero-character hero-character-dark" />
           </div>
         </div>
       )}
