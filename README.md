@@ -2,7 +2,7 @@
 
 Source of [developers.arithmos.fun](https://developers.arithmos.fun): the guide for building and operating your own EVM-to-Arithmos route.
 
-It covers source-chain setup, the source and Arithmos contracts, Shield, Unshield, route factories, attestors, password-encrypted ML-DSA-87 and SLH-DSA authorization, deployment, and events.
+It covers source-chain setup, the source and Arithmos contracts, Shield, Unshield, route factories, attestors, password-encrypted ML-DSA-87 authorization (what Arithmos Markets uses) with an optional SLH-DSA withdrawal check for developer-built routes, deployment, and events.
 
 ## Network
 

@@ -417,6 +417,11 @@ const sections: DocSection[] = [
     blocks: [
       {
         kind: "text",
+        title: "What Arithmos Markets uses",
+        body: "Arithmos Markets signs every Ledger action with an ML-DSA-87 key on top of the wallet signature. The SLH-DSA withdrawal check described below is an option for routes that developers build; it is not active on Arithmos Markets.",
+      },
+      {
+        kind: "text",
         title: "Wallet connection does not authorize withdrawals",
         body: "A wallet connection identifies the selected EVM account; it does not grant permission to move funds. Each operation needs its own checks: wallet transaction approval, typed-data signatures, local Ledger credentials, asset-registry or bridge attestations, and protected service credentials. Keep user authorization separate from bridge-proof verification and operator access.",
       },
@@ -848,7 +853,7 @@ await deployReceiver({ sourceChainId_ : sourceChainId });`}</pre>
 const ILLUSTRATIONS: Record<string, { art: ReactNode; eyebrow: string; title: string; body: string }> = {
   model: { art: <FlowMotion />, eyebrow: "How a route moves value", title: "Lock on the source. Prove it. Credit on Arithmos.", body: "Every Shield and Unshield crosses the same path: a source vault event, a 2-of-3 attestor proof, and an Arithmos contract that checks it before minting or releasing." },
   shield: { art: <FlowMotion />, eyebrow: "Shield", title: "One finalized lock, one credit.", body: "The receiver only mints after it sees two distinct attestor signatures over the exact source event." },
-  "ledger-auth": { art: <KeyMotion />, eyebrow: "Post-quantum authorization", title: "Two post-quantum signatures guard every withdrawal.", body: "ML-DSA-87 and SLH-DSA sign the same contract-computed action. Neither one can stand in for the other." },
+  "ledger-auth": { art: <KeyMotion />, eyebrow: "Post-quantum authorization", title: "A post-quantum key signs every Ledger action.", body: "Arithmos Markets uses ML-DSA-87. Routes you build can add SLH-DSA, so both sign the same contract-computed action and neither can stand in for the other." },
   attestors: { art: <NetworkMotion label="Attestors exchanging signatures" />, eyebrow: "Operators", title: "Three signers, two to agree.", body: "Each attestor runs on its own keys and RPCs and signs only finalized events." },
   deploy: { art: <CodeMotion />, eyebrow: "Deploy and test", title: "Ship the route, then try to break it.", body: "Deploy both sides, start three attestors and a relayer, and run the full lifecycle on a low-value test." },
 };
